@@ -1,0 +1,28 @@
+use bevy::prelude::*;
+use avian2d::prelude::*;
+
+mod ent;
+use ent::*;
+
+use crate::ent::move_and_input::MovementV;
+
+fn main() {
+    App::new()
+        .add_plugins(DefaultPlugins)
+        .run();
+}
+
+fn debug_scene(meshes: ResMut<Assets<Mesh>>) -> impl SceneList {
+    bsn_list! {
+        Camera2d
+        --
+        @player(meshes)
+    }
+}
+
+fn player(meshes: ResMut<Assets<Mesh>>) -> impl Scene {
+    bsn! {
+        MovementV(Vec2::new(0.,0.))
+        (Mesh2d(meshes.add(meshes.)))
+    }
+}
